@@ -61,16 +61,14 @@ pub fn is_hidden_file(path: &Path) -> PathServerResult<bool> {
             path.display()
         )));
     };
-    if is_unix_hidden {
-        return Ok(true);
+    #[cfg(not(windows))]
+    {
+        Ok(is_unix_hidden)
     }
     #[cfg(windows)]
     {
-        if hf::is_hidden(path)? {
-            return Ok(true);
-        }
+        Ok(is_unix_hidden || hf::is_hidden(path)?)
     }
-    Ok(false)
 }
 
 pub fn path_to_url(path: &PathBuf) -> PathServerResult<ls_types::Uri> {
