@@ -14,9 +14,10 @@ exclude = ["extensions/**", "assets/**", ".github/**", ".vscode/**"]
 multi-thread = ["tokio/rt-multi-thread"]
 
 [profile.release]
+panic = "abort"
 strip = true
 opt-level = "z"
-lto = true
+lto = "fat"
 codegen-units = 1
 
 [dependencies]
